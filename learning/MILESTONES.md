@@ -1,6 +1,6 @@
 # Understanding map — 30 milestones
 
-The first 12 milestones build the language of the problem: states, interference, spectral walks, query costs and indistinguishability, culminating in the imbalance question. The next 18 follow the contribution: the grouped local mechanism forms a resonant walk; the converse builds a block inequality and assembles a hard-budget proof; the final synthesis joins both sides into a resource frontier.
+The first 12 milestones build the language of the problem: states, interference, spectral walks, query costs and indistinguishability, culminating in the imbalance question. The next 18 follow the contribution: the grouped local mechanism forms a resonant walk; the converse builds a block inequality and assembles a hard-budget proof; the final synthesis extends both sides to static quadratic address phases.
 
 The targets are about the project itself. The [educational anchor](EDUCATIONAL_ANCHOR.md) provides the standard foundations and section-level links. The scientific pointers below identify the authoritative derivations and qualifications.
 
@@ -148,72 +148,72 @@ The targets are about the project itself. The [educational anchor](EDUCATIONAL_A
 - **Conceptual connection:** The phase gap gives a speed interval bounded away from zero; random timing avoids the unknown optimal measurement instant.
 - **Source pointers:** Anchor §§2.1, 19.3; [cavity walk](../science/cavity_walk.md#3-uniform-walk-amplification), rotation estimate and random-time success.
 
-### M21 — Output, null behavior and bounded error
-- **Central question:** What does the algorithm actually measure, and what does a successful trial certify?
-- **Understanding target:** Explain decoding of a witness/cavity label, null-state invariance, and constant independent repetition; distinguish search failure from a false positive.
-- **Dependencies and story role:** M13, M18, M20; completes the walk as a search algorithm instead of a spectral observation.
-- **Conceptual connection:** The construction answers both the address-recovery and null-discrimination tasks under the controlled-port promise.
-- **Source pointers:** [cavity walk](../science/cavity_walk.md#3-uniform-walk-amplification), readout and success proof; [tutorial](TUTORIAL.md#3-reflection-and-measurement), exact measured example.
+### M21 — Readout and resource optimization by group count
+- **Central question:** How does the clean walk become a two-direction search algorithm?
+- **Understanding target:** Decode local witness/cavity labels, prove null invariance, use constant repetitions and combine the per-step charge with order square-root-of-groups steps; explain tuning both directions via group count and direct scanning.
+- **Dependencies and story role:** M09, M13–M20; completes the clean upper bound.
+- **Conceptual connection:** A clean walk certifies the correct address, not just an eigenphase, with a tunable forward-to-inverse ratio.
+- **Source pointers:** [Cavity walk](../science/cavity_walk.md#4-choosing-the-budgets), [model](../science/model.md#directional-query-frontier), and [tutorial](TUTORIAL.md).
 
-### M22 — Resource optimization by group count
-- **Central question:** How do the two budgets follow from the walk?
-- **Understanding target:** Combine one inverse and one forward per slot in each step with order square-root-of-groups steps; explain how selecting group count tunes both directions and how the direct scan covers the endpoint.
-- **Dependencies and story role:** M09, M13–M15, M20–M21; synthesizes the constructive half.
-- **Conceptual connection:** The algorithm offers order $`d/k`$ forward and $`k`$ inverse calls, not merely a total-query estimate; swapping oracle directions covers the other half.
-- **Source pointers:** [resources](../science/cavity_walk.md#4-choosing-the-budgets), group choice, padding and endpoints; [model](../science/model.md#directional-query-frontier), upper theorem.
+### M22 — Fourier counter and one-direction histories
+- **Central question:** How can the converse compare all fixed phases in a single vector?
+- **Understanding target:** Represent powers of the unknown phase by an integer counter, show that the zero mode of a forward-only block is a product of complement projections, and distinguish this proof register from a supplied oracle.
+- **Dependencies and story role:** M09–M10; opens the asymmetric converse.
+- **Conceptual connection:** A departure from zero cannot be reversed without an inverse query.
+- **Source pointers:** Anchor §§4.1, 21.3; [lower bound](../science/lower_bound.md#1-disturbance-in-a-forward-segment).
 
-### M23 — The Fourier-counter representation
-- **Central question:** How can the lower bound compare all fixed phases in a single vector?
-- **Understanding target:** Construct the formal integer counter initialized at zero; identify a marked-and-active projector and its associated shift; explain that this is a purification/representation for the proof, not an ancillary oracle supplied to the algorithm.
-- **Dependencies and story role:** M09–M10; opens the converse at the level of one call.
-- **Conceptual connection:** The direction of a call controls how Fourier components can move and whether they can return to mode zero.
-- **Source pointers:** Anchor §§4.1, 21.3; [lower bound](../science/lower_bound.md#1-disturbance-in-a-forward-segment), averaged phase and counter.
+### M23 — Projection-loss disturbance bound
+- **Central question:** Why can a long forward block have linear rather than squared disturbance?
+- **Understanding target:** Use the projection loss telescope, overlap geometry and Cauchy–Schwarz; derive the squared-distance upper bound by four times the null marked active weight.
+- **Dependencies and story role:** M11, M22; establishes the quantitative local converse.
+- **Conceptual connection:** Averaging the weight over the hidden mark divides total active-query cost by the dimension.
+- **Source pointers:** [One-direction block lemma](../science/lower_bound.md#1-disturbance-in-a-forward-segment).
 
-### M24 — A block with only one direction
-- **Central question:** Why does the mode zero component become a product of complement projections?
-- **Understanding target:** Explain monotonicity of the counter in an all-forward block starting at zero, the interaction picture of the known operations, and the resulting zero-mode expression.
-- **Dependencies and story role:** M02, M23; isolates the main local object in the converse.
-- **Conceptual connection:** A departure from the counter origin cannot be undone by calls of the same direction, even though ordinary quantum paths can interfere.
-- **Source pointers:** [lower bound](../science/lower_bound.md#1-disturbance-in-a-forward-segment), one-direction block lemma.
+### M24 — Assemble the adaptive hard-cap hybrid
+- **Central question:** Can measurements or adaptive direction choices evade the block argument?
+- **Understanding target:** Preserve classical records, pad only for analysis, segment by inverse calls and telescope, using the null expected counts bounded by original hard per-history caps.
+- **Dependencies and story role:** M09, M11, M22–M23; gives the general lower bound.
+- **Conceptual connection:** Direction changes allow counter returns, but limit the number of independent one-direction blocks. Uniform success on a constant-measure phase interval gives nonzero average separation.
+- **Source pointers:** [Adaptive segmentation and hybrid](../science/lower_bound.md#2-hard-caps-and-adaptive-directions), Anchor §§1.2, 21.2.
 
-### M25 — Disturbance bound from projection losses
-- **Central question:** How can a long one-direction block be bounded in terms of its null active-query weights rather than its length squared?
-- **Understanding target:** Use orthogonal projection norm loss and telescoping to express the overlap defect; combine Cauchy–Schwarz with norm geometry to obtain the factor-four squared-distance bound.
-- **Dependencies and story role:** M11, M23–M24; establishes the quantitative local converse.
-- **Conceptual connection:** Averaging null active-projector weight over the unknown mark divides the cost by the number of addresses.
-- **Source pointers:** [lower bound](../science/lower_bound.md#1-disturbance-in-a-forward-segment), one-direction block inequality and mark average.
+### M25 — Clean directional frontier and scope
+- **Central question:** Why do the clean upper and lower bounds meet as a product?
+- **Understanding target:** Exchange directions, combine the two cap inequalities and interpret the weighted optimum, one-direction and balanced endpoints. Distinguish the ordinary bare diagonal interface, response-bit interface, and exterior certification.
+- **Dependencies and story role:** M21, M24; concludes the original theorem.
+- **Conceptual connection:** The product frontier for a single unknown fixed-phase mark is not a noisy-channel or generic-spectrum theorem.
+- **Source pointers:** [Model](../science/model.md), [converse](../science/lower_bound.md#3-from-the-phase-average-to-the-promise), [resource extension](../science/resources.md).
 
-### M26 — Classical adaptation under hard budgets
-- **Central question:** Can intermediate measurement or outcome-dependent direction choice evade the block bound?
-- **Understanding target:** Explain preservation of classical records in a coherent representation, controlled padding of each segment, and how the hard per-history cap bounds total expected active queries on the null branch distribution.
-- **Dependencies and story role:** M02, M09, M23–M25; moves from a fixed block to the allowed algorithm class.
-- **Conceptual connection:** Artificial padding slots must not be counted as additional physical calls in the original budget; active null weights provide the appropriate accounting.
-- **Source pointers:** Anchor §§1.2, 21.2 (standard circuit/query model); [lower bound](../science/lower_bound.md#2-hard-caps-and-adaptive-directions), adaptive segmentation.
+### M26 — The exact signed sweep and its limitation
+- **Central question:** Can forward and inverse address-nuisance contributions cancel simultaneously?
+- **Understanding target:** Count the signed singleton and pair moments of the five-offset four-bit example; verify its active group cover and extend to a strength-two orthogonal array. Explain why a rank obstruction for the deterministic translation template is not a search converse.
+- **Dependencies and story role:** M02, M09, M13–M16, M25; connects the sister mechanism to the clean cavity walk.
+- **Conceptual connection:** The common global phase across all routes permits exact grouped search without cleaning each probe individually.
+- **Source pointers:** [Signed sweep and frontier](../science/random_regrouping.md#8-full-frontier-and-affine-grouping); [sister project](https://github.com/GoGoKo699/Forward-Only-Oracle-Phase-Cleaning/blob/main/science/signed-search.md).
 
-### M27 — Assemble the hybrid and use the phase promise
-- **Central question:** How does a small number of inverse calls limit the net distinguishability of a long forward computation?
-- **Understanding target:** Partition into forward blocks and intervening inverse calls; apply a triangle inequality and Cauchy–Schwarz across blocks; show why success on a constant-measure phase interval forces nonvanishing average separation.
-- **Dependencies and story role:** M11, M25–M26; assembles the one-direction inequalities into a complete asymmetric bound.
-- **Conceptual connection:** A reverse query can permit a return to the Fourier origin, but scarce reversals limit the number of independent forward blocks.
-- **Source pointers:** [lower bound](../science/lower_bound.md#2-hard-caps-and-adaptive-directions), hybrid estimate, full-circle averaging and success.
+### M27 — Charged coarse phase calibration
+- **Central question:** How can the fixed low-degree nuisance be learned cheaply without knowing the marked phase?
+- **Understanding target:** Rewrite Walsh degree two in Boolean monomials, estimate relative phases at unit and pair addresses with response zero, bound all circular residuals and charge all physical powers.
+- **Dependencies and story role:** M03–M04, M09–M10, M26; provides the controlled-precision starting point for smaller groups.
+- **Conceptual connection:** Only coarse fixed-nuisance learning is needed; it does not supply an inverse or independently estimate the unknown marking phase.
+- **Source pointers:** Anchor §4.3; [coarse forward-only calibration](../science/random_regrouping.md#1-coarse-forward-only-calibration).
 
-### M28 — Direction exchange and product law
-- **Central question:** Why does the asymmetric estimate yield a symmetric necessary condition?
-- **Understanding target:** Exchange the roles of forward and inverse, use the estimate appropriate to the smaller direction, and derive the lower bound on the product of the two caps shifted by one.
-- **Dependencies and story role:** M09, M27; completes the converse and covers zero-budget endpoints.
-- **Conceptual connection:** Separate mixed terms, rather than total calls alone, constrain the imbalance.
-- **Source pointers:** [lower bound](../science/lower_bound.md#3-from-the-phase-average-to-the-promise), symmetric bounds and product; [model](../science/model.md), necessary condition.
+### M28 — Detach and reattach the marked resonance
+- **Central question:** How can the same resonant mode follow changing groupings?
+- **Understanding target:** Verify the known rank-one projection removes the baseline component of the exact marked eigenvector, and that a local inverse plus the forward complementary sweep reattaches it.
+- **Dependencies and story role:** M13–M20, M27; supplies exact transport independent of the marking phase.
+- **Conceptual connection:** Persistent local labels let random regrouping preserve a mean two-dimensional cavity rotation rather than lose the marked mode.
+- **Source pointers:** [Compressed resonance](../science/random_regrouping.md#3-exact-compressed-resonance-and-regrouping) and [mean walk](../science/random_regrouping.md#4-coherent-amplification-despite-independent-regrouping).
 
-### M29 — Compare scope, implementation and weighted cost
-- **Central question:** What exactly do the two proofs buy, and what would additional oracle assumptions change?
-- **Understanding target:** Interpret optimal weighted cost when inverse use is expensive; distinguish supplied control, reference-based ordinary-query variants, reversible known-gate overhead and other oracle promises.
-- **Dependencies and story role:** M04, M08–M09, M22, M28; connects the frontier to physically interpretable cost and limitations.
-- **Conceptual connection:** A query saving is meaningful only for the priced interface; a different phase/noise promise or costly oracle implementation does not inherit an end-to-end speedup.
-- **Source pointers:** [resources](../science/cavity_walk.md#5-ordinary-calls-and-circuit-resources), weighted cost, routing and compilation; [model](../science/model.md#scope-of-ordinary-access-and-spectral-certification), scope; [related work](../references/RELATED_WORK.md).
+### M29 — Mean-vector nuisance cancellation
+- **Central question:** Why does coarse calibration suffice after random regrouping?
+- **Understanding target:** Describe full-triple routing, exact matched local-inverse cleanup, and the three local nuisance-only inverses. Condition on the marked slot and bound the unmarked first-order mean; explain the marked first-order cancellation and quadratic remainder. Apply a contraction telescope and Jensen's inequality.
+- **Dependencies and story role:** M19–M20, M27–M28; establishes the noisy search guarantee.
+- **Conceptual connection:** No false marks are created. A mean-vector error bound replaces per-trajectory exact cleaning.
+- **Source pointers:** [Physical noisy cycle](../science/random_regrouping.md#5-physically-realizable-noisy-cycle), [random residual errors](../science/random_regrouping.md#6-random-residual-errors-accumulate-quadratically), Anchor §2.1.
 
-### M30 — The full tradeoff
-- **Central question:** What scientific conclusion follows when the upper and lower results are read together?
-- **Understanding target:** Explain why the optimal bounded-error frontier has $`(F+1)(K+1)=\Theta(d)`$ up to constant factors, including both one-direction and balanced endpoints, its exact single-mark fixed-phase promise, and the distinct mechanisms responsible for sufficiency and necessity.
-- **Dependencies and story role:** M12, M22, M28–M29; integrates both halves of the narrative and their limitations into one global result.
-- **Conceptual connection:** Exact resonant grouping recovers a tunable search rotation while the Fourier-counter block bound proves a competing fundamental constraint. Neither the conventional Grover theorem nor phase estimation alone establishes this law.
-- **Source pointers:** [model](../science/model.md#directional-query-frontier), theorem and interpretation; [cavity walk](../science/cavity_walk.md#4-choosing-the-budgets), upper proof; [lower bound](../science/lower_bound.md#3-from-the-phase-average-to-the-promise), converse; [resources](../science/cavity_walk.md#5-ordinary-calls-and-circuit-resources), operational consequences; [related work](../references/RELATED_WORK.md), distinction from neighboring results.
+### M30 — Full frontier despite static quadratic nuisance
+- **Central question:** How do the two constructions and inherited lower bound yield the unrestricted resource statement?
+- **Understanding target:** Account for all charged calibration, sweep, inverse and dummy calls; derive the simultaneous $`O(\sqrt N n^{1/4})`$ and $`O(\sqrt N/n^{1/4})`$ budgets and full cap frontier. Explain 2-transitive affine routing, direction exchange, and the limitations of the query model.
+- **Dependencies and story role:** M25–M29; synthesizes the clean and nuisance theorems.
+- **Conceptual connection:** Exact common-moment sweeps address larger groups; the movable resonance and averaged perturbation bound repair small groups. Restricting to zero nuisance preserves the product converse.
+- **Source pointers:** [Full frontier and affine grouping](../science/random_regrouping.md#8-full-frontier-and-affine-grouping), [model](../science/model.md), [verification](../verification/README.md).

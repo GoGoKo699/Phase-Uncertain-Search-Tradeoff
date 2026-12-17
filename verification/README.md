@@ -11,6 +11,8 @@ From the repository root, with Python 3.10 or later:
 ```bash
 python -m pip install -r verification/requirements.txt
 python verification/verify.py
+python verification/verify_signed_walk.py
+python verification/verify_random_regrouping.py
 ```
 
 No quantum SDK, hardware, data download or oracle-provider account is
@@ -54,3 +56,14 @@ counts range from 2 to 1,000,000; each time average includes both endpoints of
 the integer iteration interval. The reported minimum is a minimum **only over
 these instances**. The proof of the fixed-error query frontier, including its
 finite-size scan fallback, does not rely on this empirical minimum.
+
+## Quadratic nuisance extension
+
+Run the two additional scripts above for the [signed-sweep and randomized-regrouping proof](../science/random_regrouping.md).
+
+- `verify_signed_walk.py` checks signed Walsh identities, active-slot coverage, linear arrays on 2–32 bits, and the full 36-dimensional physical reduction for all sixteen marks plus null and six phases, with seeded real nuisance coefficients.
+- `verify_random_regrouping.py` checks exact local transport, spectral gap and first derivative at 201 phases; rotation and mean residual derivative estimates for shrinking group coupling; affine 2-transitivity in two and three bits; and modular coarse calibration residuals on up to eight bits.
+
+Observed results: maximum signed physical-versus-ideal matrix error 2.71e-15; minimum one-step success 0.0625; eighteen-trial lower bound 0.687044221282604. For the smallest tested group coupling 0.00012207, the clean rotation error was 0.00017157 and the normalized residual derivative bound was 3.5198. The 24 and 1344 invertible affine maps in two and three bits respectively gave uniform ordered-distinct image pairs. Modular calibration propagation passed on 2–8 bits.
+
+These finite supporting tests do not prove a continuum of phases, an asymptotic bound or a hardware implementation. The analytical proof controls the independent-cycle mean-vector error and hard caps.

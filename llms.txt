@@ -1,15 +1,17 @@
 # Phase-Uncertain Search Tradeoff
 
-> Matched separately charged forward/inverse query bounds for fixed unknown phase and a single unknown marked basis address. The optimal bounded-error budget frontier has (F+1)(K+1) of order d, up to universal constants.
+> Matched separately charged forward/inverse query bounds for one fixed unknown marking phase and a single unknown marked address. The optimal bounded-error budget frontier has (F+1)(K+1) of order d for the clean model, up to universal constants. It survives static quadratic address nuisance in the ordinary response-bit interface on N=2^n addresses, including simultaneous F=O(sqrt(N) n^(1/4)) and K=O(sqrt(N)/n^(1/4)).
 
 ## Scientific routes
-- [README](README.md): result, context, and scope
+- [README](README.md): results, context and scope
 - [Model and theorem](science/model.md)
-- [Upper bound](science/cavity_walk.md)
-- [Lower bound](science/lower_bound.md)
+- [Clean upper bound](science/cavity_walk.md)
+- [Directional lower bound](science/lower_bound.md)
 - [Ordinary-call reduction](science/resources.md)
+- [Quadratic nuisance and random regrouping](science/random_regrouping.md): signed phase sweeps, charged coarse calibration, exact moving resonance, averaged perturbation proof, affine grouping and full frontier
 - [Related work](references/RELATED_WORK.md)
 - [Verification](verification/README.md)
 - [Learning](learning/README.md)
+- [Sister: Forward-Only-Oracle-Phase-Cleaning](https://github.com/GoGoKo699/Forward-Only-Oracle-Phase-Cleaning): Walsh-moment channel cleaning and signed-search sweeps; a clean-channel bound is not an unrestricted search bound
 
-The core theorem uses supplied controlled discrete oracle calls with hard per-history caps, a single marked basis address, and a query-consistent phase separated from zero. It does not establish an arbitrary-spectrum, multiple-mark, or end-to-end advantage. Ordinary access and inherited exterior reduction are separately scoped.
+The clean theorem uses supplied controlled discrete calls and separately scoped ordinary access; the nuisance extension uses ordinary calls with a response bit, fixed unknown Walsh degree at most two and charged learning. Every physical call, including a dummy, is counted under hard per-history caps. Neither result establishes arbitrary-spectrum or multiple-mark search, discounted coherent direction switching, or an end-to-end hardware advantage. The bare diagonal label-recovery qualification in dimension two and the exterior certification scope are unchanged.

@@ -165,3 +165,20 @@ The constructive costs and converse meet up to constants: the optimal frontier i
 A one-direction algorithm needs linear queries. Balanced access recovers the familiar square-root scale in both directions. Between them, each extra inverse increases the group count that can be searched coherently without matching every forward call individually.
 
 The theorem concerns a unique marked address with a fixed unknown phase bounded away from zero, separately charged coherent queries, and bounded error. It does not promise the same tradeoff for arbitrary spectra, changing phases, or uncharged access to a different oracle. For the rigorous statements and qualifications, start with [model](../science/model.md).
+
+
+## A harder interface: static address phases
+
+Now suppose every call also multiplies a physical address by an unknown quadratic Walsh phase. The response bit lets us test a fixed address using relative phase rather than an external controlled oracle, but it does not automatically clean a coherent search.
+
+For four address bits a signed sweep visits offsets 1, 2, 4, 8 and 15, and inverts at offset zero. Every singleton or pair character has two negative signs in the forward list, so the nonconstant signed nuisance vanishes. Use four group anchors 0, 4, 8 and 12, with active offsets 1, 2, 8 and 15 and the remaining offset 4 as a dummy. Five forwards and one inverse reproduce the clean grouped walk up to a global phase. Each marked trial succeeds with probability at least 1/16; eighteen independent trials attain bounded error.
+
+For much smaller groups, exact signed translation cancellation is generally impossible. This does not obstruct unrestricted search. We instead spend forward calls to learn the fixed nuisance coarsely, and change groups each cycle. A known projection detaches the marked cavity mode into its persistent address-labelled local pair; a complementary sweep reattaches it. Full-triple routing ensures nuisance cannot activate an unmarked witness. Local compensation cancels the marked first-order error, while random grouping makes the other first-order terms nearly mean zero. The clean mean still rotates into the marked local pair.
+
+Consequently on $`N=2^n`$ addresses the product frontier survives, and one simultaneous resource point is
+
+```math
+F=O(\sqrt N\,n^{1/4}),\qquad K=O(\sqrt N/n^{1/4}).
+```
+
+The [full extension](../science/random_regrouping.md) proves the statement, all physical charges, calibration precision and hard-cap sufficiency. The [sister project](https://github.com/GoGoKo699/Forward-Only-Oracle-Phase-Cleaning) explains the phase moments and why an arbitrary-input clean-channel lower bound does not transfer directly to search.
