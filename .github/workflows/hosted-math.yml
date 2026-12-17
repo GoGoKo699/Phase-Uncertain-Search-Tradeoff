@@ -1,0 +1,72 @@
+name: Hosted mathematics
+on:
+  pull_request:
+    paths:
+      - 'verification/hosted_math/**'
+      - '.github/workflows/hosted-math.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-math-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CAPTURE_REVISION: '8c8b49b11dccf75b960336c49a803d3523f24436'
+      CAPTURE_MODE: 'probe'
+      CAPTURE_PAGE: 'README.md'
+    steps:
+      - name: Check out validation branch and exact source history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Verify pinned source object
+        run: git --no-replace-objects cat-file -e "$CAPTURE_REVISION^{commit}"
+      - name: Install pinned browser and MathJax runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Compare exact hosted source with real GitHub mathematics
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          script=verification/hosted_math/capture_hosted_math.cjs
+          args=(--root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION")
+          if [[ "$CAPTURE_MODE" == probe ]]; then
+            node verification/hosted_math/probe_hosted_math.cjs "${args[@]}" --page "$CAPTURE_PAGE" --output "$RUNNER_TEMP/hosted-math"
+            exit $?
+          elif [[ "$CAPTURE_MODE" != full ]]; then
+            echo 'Unexpected validation mode'
+            exit 2
+          fi
+          if node "$script" "${args[@]}" --output "$RUNNER_TEMP/hosted-math"; then
+            exit 0
+          fi
+          report="$RUNNER_TEMP/hosted-math/hosted-report.json"
+          if test -f "$report" && grep -q 'transport_failure: Error: HTTP 50[234]' "$report"; then
+            mv "$RUNNER_TEMP/hosted-math" "$RUNNER_TEMP/hosted-math-first"
+            node "$script" "${args[@]}" --resume-from "$RUNNER_TEMP/hosted-math-first" --output "$RUNNER_TEMP/hosted-math"
+          else
+            exit 1
+          fi
+      - name: Retain actual captures and comparison reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: hosted-math-${{ env.CAPTURE_MODE }}-${{ env.CAPTURE_REVISION }}
+          path: |
+            ${{ runner.temp }}/hosted-math
+            ${{ runner.temp }}/hosted-math-first
+          if-no-files-found: error
+          retention-days: 14
