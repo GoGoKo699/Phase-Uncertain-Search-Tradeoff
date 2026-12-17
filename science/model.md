@@ -53,6 +53,21 @@ Controlled access is used for the principal statement. For ordinary forward and 
 
 A [separate ordinary-oracle certification extension](resources.md) treats an unknown eigenbasis and the promise of a scalar unitary or a scalar times a single rank-one phase defect. Coherent routing through a prepared full exterior state implements a permutation of the logical diagonal oracle exactly. The decision is permutation- and global-phase-invariant, so its promised error and directional query costs transfer. That extension inherits substantial $`O(d\log d)`$ data width, deterministic $`O(d^2\log d)`$ known preparation gates, and $`O(d\log d)`$ known routing gates per query from the exterior reduction. It is a certification statement, not a claim to recover a classical eigenbasis label or handle arbitrary spectra.
 
+## Extension: ordinary response-bit search with static quadratic nuisance
+
+Use $`N=2^n`$ address labels and a response bit, with supplied oracle
+
+```math
+U|a,b\rangle=e^{ih(a)}z^{b[a=x]}|a,b\rangle,
+\qquad \theta=\arg z\in[\pi/3,5\pi/3].
+```
+
+The null omits the marking factor. The unknown real function $`h`$ has Walsh degree at most two and is fixed throughout the run; the full inverse reverses both phases. Ordinary calls may route a branch to any physical address with response zero, but such calls are charged. No calibration oracle, fractional query, free skip or extra supplied resource is assumed. The extension uses ordinary charged response-zero queries to learn the nuisance approximately. The original clean theorem neither requires nor uses estimation of its unknown marking phase.
+
+The [random-regrouping proof](random_regrouping.md) gives the same necessary and sufficient universal-constant hard-cap conditions, with product frontier $`(F+1)(K+1)=\Theta(N)`$, including $`F=O(\sqrt N\,n^{1/4})`$ and $`K=O(\sqrt N/n^{1/4})`$ together. The lower bound follows from the zero-nuisance subclass. Exact signed orthogonal-array sweeps cover large groups; coarse charged calibration, exact transport of the cavity eigenvector into local states, and independent random grouping cover the smaller groups. The proof uses first-order cancellation of errors on the averaged resonant subspace, not deterministic exact cleaning of every query. Reversible 2-transitive affine routing suffices.
+
+This response-bit interface distinguishes a mark from an unmarked address even in dimension two. It does not alter the preceding limitation for the bare ordinary diagonal oracle or imply a quadratic-nuisance exterior lift.
+
 ## Outside the present theorem
 
 The phase interval has fixed nonzero width and fixed separation from the identity. A narrower phase uncertainty interval, multiple marks, arbitrary phases across multiple marked labels, oracle-dependent gate errors, and fresh temporal noise define different promises. The optimal frontier in those generalizations is not established here.

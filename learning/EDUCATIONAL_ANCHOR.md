@@ -4,7 +4,7 @@
 
 Andrew M. Childs, *Lecture Notes on Quantum Algorithms*, University of Maryland, version dated **17 April 2025**. [Author's PDF](https://www.cs.umd.edu/~amchilds/qa/qa.pdf) · [Author's index](https://www.cs.umd.edu/~amchilds/qa/).
 
-The notes are a particularly direct route from quantum data and reversible circuits through interference, discrete-time walks, unstructured search, and black-box query lower bounds. These ideas are shared by the constructive and converse halves of the project. The bridge below identifies the additional research arguments; the notes do not establish the two-direction frontier.
+This is also the common educational anchor with [Forward-Only-Oracle-Phase-Cleaning](https://github.com/GoGoKo699/Forward-Only-Oracle-Phase-Cleaning). The notes are a particularly direct route from quantum data and reversible circuits through interference, discrete-time walks, unstructured search, and black-box query lower bounds. These ideas are shared by the constructive and converse halves of the project. The bridge below identifies the additional research arguments; the notes do not establish the two-direction frontier.
 
 ## Relevant sections
 
@@ -14,7 +14,7 @@ Page numbers refer to the printed pagination of the specified PDF version. Linke
 |---|---|---|
 | [§§1.1–1.4 (pp. 1–2)](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=9) | State vectors, unitary circuits, gates and reversible computation | Address/tag/workspace encoding and oracle-independent arithmetic |
 | [§2.1 (p. 7)](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=15) | Accumulation of circuit errors | Telescoping known-gate approximation error and walk perturbation |
-| [§4.1 (p. 17)](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=25), [§4.3 (p. 19)](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=27) | Fourier phase encoding and eigenphase estimation | Background for phase-dependent amplitudes, not a prescription to estimate the oracle phase |
+| [§4.1 (p. 17)](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=25), [§4.3 (p. 19)](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=27) | Fourier phase encoding and eigenphase estimation | Background for phase-dependent amplitudes, charged estimation of static address-phase differences in the nuisance extension, not of the marking phase |
 | [§16.1 (p. 67)](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=75) | Controlled-unitary interference and phase detection | One-call Hadamard test and the endpoint with no inverse access |
 | [§§18.1–18.3 (pp. 81–83)](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=89) | Discrete-time walks, reflections and spectral reasoning | Constructing a unitary step, then analysing its invariant subspace |
 | [§§19.1–19.3 (pp. 87–88)](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=95) | Unstructured search and amplitude amplification through walks | Quadratic search scale and rotating toward marked states |
@@ -64,6 +64,17 @@ Standard query lower bounds give a square-root lower bound on the total number o
 For a one-direction block starting on the null state, the zero-Fourier component is a chain of orthogonal complement projections. Its deviation has squared norm bounded by four times the total marked active weight on the null trajectory. This project-specific inequality is the key missing step beyond the notes. Reverse calls divide forward calls into blocks; telescoping the block bounds and exchanging directions gives the lower bound on the product of charged caps. The phase is integrated over the whole circle only in the analysis: the fixed promise interval has constant measure, and uniform success there forces constant separation in that integral.
 
 See [lower bound](../science/lower_bound.md) for the proof including purified classical adaptation and hard per-history budgets. [Related work](../references/RELATED_WORK.md) identifies the external research context and separates the standard methods from the new claims.
+
+## From the source to the quadratic-nuisance extension
+
+The response-bit interface adds an unknown fixed Walsh-degree-two address phase. The clean cavity resonance alone does not remove it.
+
+- **Fourier and phase estimation (§§4.1, 4.3).** Ordinary charged response-zero relative-phase queries at zero, unit bit vectors and their pairs estimate the Boolean-monomial coefficients. Section 4.3 explains the standard precision-cost relationship; every powered call is charged.
+- **Exact signed cancellation.** The sister project's Walsh-character moments permit a grouped sweep with one inverse and an extra forward dummy. This is an exact walk identity, not the cost of arbitrary-input clean querying.
+- **Moving the resonance (§§18.1–18.3, 19.1–19.3).** A fixed projection maps the stationary marked eigenvector into witness/cavity states carrying the address label. A complementary sweep reattaches it at a new group. Thus the clean mean walk still has a two-dimensional rotation despite independent regrouping.
+- **First-order perturbation and query accounting (§2.1, §§21.1–21.3).** Full-triple routing and final local compensations cancel the marked first-order residual; independent affine grouping averages the unmarked terms. Bounding the mean-vector error, not claiming each physical trajectory is close, makes coarse calibration sufficient. The zero-nuisance lower bound remains valid for the enlarged promise.
+
+The [quadratic nuisance and randomized regrouping proof](../science/random_regrouping.md) derives the transport identity, signed sweep, and mean-contraction estimates. These are new arguments beyond the educational anchor.
 
 ## What this bridge does not imply
 
