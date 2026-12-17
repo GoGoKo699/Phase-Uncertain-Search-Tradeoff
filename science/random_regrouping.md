@@ -16,7 +16,7 @@ All physical calls, including dummy calls and calibration, are charged. Known ga
 
 Every real Walsh-degree-two polynomial is also degree two in Boolean bits:
 ```math
-h(a)-h(0)=\sum_i \ell_i a_i+\sum_{i<j}q_{ij} a_i a_j.
+h(a)-h(0)=\sum_i \ell_i a_i+\sum_{i\lt j}q_{ij} a_i a_j.
 ```
 Let $`\phi_i=h(e_i)-h(0)`$ and $`\phi_{ij}=h(e_i+e_j)-h(0)`$, modulo $`2\pi`$, where $`e_i`$ is the i-th unit bit vector. Then $`\ell_i=\phi_i`$, $`q_{ij}=\phi_{ij}-\phi_i-\phi_j`$, modulo $`2\pi`$.
 
@@ -26,11 +26,11 @@ e^{i(h(a)-h(0)-\widehat h(a))}=e^{ir_a},\quad |r_a|\le\varepsilon
 ```
 simultaneously for all a. Indeed the errors of the estimated linear and quadratic coefficients add at most $`n\eta+3\binom n2\eta`$. Modular representatives do not change any address phase.
 
-Set $`\varepsilon=N^{-1/4}n^{-2}`$. The hard calibration cap is $`O(n^4\log(n+1)/\varepsilon)=N^{1/4}\operatorname{poly}(n)=o(\sqrt N)`$, with no inverse. Apply known diagonal corrections $`\exp(\mp i\widehat h(a))`$ after corresponding forward/inverse calls thereafter. We condition the search analysis on any fixed calibration outcome with all $`|r_a|\le\varepsilon`$; the null property below does not need this condition.
+Set $`\varepsilon=N^{-1/4}n^{-2}`$. The hard calibration cap is $`O(n^4\log(n+1)/\varepsilon)=N^{1/4}\mathrm{poly}(n)=o(\sqrt N)`$, with no inverse. Apply known diagonal corrections $`\exp(\mp i\widehat h(a))`$ after corresponding forward/inverse calls thereafter. We condition the search analysis on any fixed calibration outcome with all $`|r_a|\le\varepsilon`$; the null property below does not need this condition.
 
 ### 2. Registers and clean elementary walk
 
-Initially choose $`m`$ a power of two within a constant factor of $`\sqrt n`$, $`G=N/m`$, $`t=1/\sqrt G`$; Section 8 extends the same argument to other group sizes. There are G baseline states $`b_g`$, and persistent local states $`w_a,v_a`$ for every physical address a, all orthonormal. Start with $`s=G^{-1/2}\sum_g b_g`$. Independently each cycle choose a uniform random bijection between addresses a and slots $`(g,j)`$, $`j=1,\ldots,m`$. This is known classical control, not side information about x. Let $`T_{g,j}=\operatorname{span}(b_g,w_a,v_a)`$ for a in this slot. At fixed $`j`$ these triples are disjoint.
+Initially choose $`m`$ a power of two within a constant factor of $`\sqrt n`$, $`G=N/m`$, $`t=1/\sqrt G`$; Section 8 extends the same argument to other group sizes. There are G baseline states $`b_g`$, and persistent local states $`w_a,v_a`$ for every physical address a, all orthonormal. Start with $`s=G^{-1/2}\sum_g b_g`$. Independently each cycle choose a uniform random bijection between addresses a and slots $`(g,j)`$, $`j=1,\ldots,m`$. This is known classical control, not side information about x. Let $`T_{g,j}=\mathrm{span}(b_g,w_a,v_a)`$ for a in this slot. At fixed $`j`$ these triples are disjoint.
 
 First discuss ideal clean phases. A forward sweep of a projection P on a triple means that for each slot $`j`$, simultaneously across groups, apply a phase $`z^{[a=x]}`$ on the designated subspace P of $`T_{g,j}`$, and identity on its complement and on states outside the triples. This costs $`m`$ ordinary forward calls (implementation with residual nuisance is specified below). Each sweep is nontrivial only at the marked slot, in its marked triple $`b,w,v`$.
 
@@ -46,7 +46,7 @@ The other baselines get -1. The local pairs at unmarked addresses do not receive
 ```math
 f_z=\frac{(1-z,3+z,2\sqrt2 z)^T}{\sqrt{20+4\cos\theta}},\qquad M_z f_z=f_z.
 ```
-It has $`q^2=|f_b|^2=(1-\cos\theta)/(10+2\cos\theta)\in[1/22,1/4]`$. Also $`\det M_z=1`$, $`\operatorname{Tr} M_z=-(1+2\cos\theta)/3`$, so the two other eigenvalues are conjugates with real part $`-(2+\cos\theta)/3\le-1/3`$. In particular the Hermitian part of $`M_z`$ restricted to $`f_z^\perp`$ is the scalar $`-(2+\cos\theta)/3`$.
+It has $`q^2=|f_b|^2=(1-\cos\theta)/(10+2\cos\theta)\in[1/22,1/4]`$. Also $`\det M_z=1`$, $`\mathrm{Tr} M_z=-(1+2\cos\theta)/3`$, so the two other eigenvalues are conjugates with real part $`-(2+\cos\theta)/3\le-1/3`$. In particular the Hermitian part of $`M_z`$ restricted to $`f_z^\perp`$ is the scalar $`-(2+\cos\theta)/3`$.
 
 ### 3. Exact compressed resonance and regrouping
 
@@ -64,8 +64,8 @@ Its action $`g_z=C_z f_z`$ has exactly zero baseline coordinate, because $`f_b=(
 
 Define the preparatory operation D by one local inverse query $`z^{-1}`$ on both w,v (all baselines route to a dummy with response zero), then a forward sweep on projection $`I_3-rr^T`$ in each triple. At the marked triple this is
 ```math
-D_z=[zC_z^\dagger]\operatorname{diag}(1,z^{-1},z^{-1})
-=C_z^\dagger E_z,\qquad E_z=\operatorname{diag}(z,1,1).
+D_z=[zC_z^\dagger]\mathrm{diag}(1,z^{-1},z^{-1})
+=C_z^\dagger E_z,\qquad E_z=\mathrm{diag}(z,1,1).
 ```
 As $`g_z`$ is local, $`E_z g_z=g_z`$ and $`D_z g_z=f_z`$. Under null both D and C are identity. It is important that D is not asserted to equal  $`C_z^\dagger`$ on the entire triple.
 
@@ -73,16 +73,16 @@ The clean cycle is D, M, R_s, C, where $`R_s=I-2|s\rangle\langle s|`$. In the ma
 
 ### 4. Coherent amplification despite independent regrouping
 
-For a fixed mark group let u be the normalized uniform superposition of the unmarked baselines. Then $`s(t)=\sqrt{1-t^2}u+tb`$. In the invariant four-dimensional space $`\operatorname{span}(u,b,w_x,v_x)`$, $`M u=-u`$ and $`C u=D u=u`$. Write $`g=g_z`$ and select a normalized local vector d orthogonal to g; both independent of grouping.
+For a fixed mark group let u be the normalized uniform superposition of the unmarked baselines. Then $`s(t)=\sqrt{1-t^2}u+tb`$. In the invariant four-dimensional space $`\mathrm{span}(u,b,w_x,v_x)`$, $`M u=-u`$ and $`C u=D u=u`$. Write $`g=g_z`$ and select a normalized local vector d orthogonal to g; both independent of grouping.
 
-The uniform average $`\overline V`$ over groupings maps the three-dimensional $`S=\operatorname{span}(s,w_x,v_x)`$ into itself. Indeed, its action on this space has no unmarked locals, and it is invariant under all permutations of the baseline labels. Its matrix $`A(t)`$ in basis $`(s(t),g,d)`$ is the corresponding compression of the four-dimensional $`V(t)`$ and is a contraction. At $`t=0`$, $`V(0)`$ fixes $`u,g`$. Its remaining compressed entry is
+The uniform average $`\overline V`$ over groupings maps the three-dimensional $`S=\mathrm{span}(s,w_x,v_x)`$ into itself. Indeed, its action on this space has no unmarked locals, and it is invariant under all permutations of the baseline labels. Its matrix $`A(t)`$ in basis $`(s(t),g,d)`$ is the corresponding compression of the four-dimensional $`V(t)`$ and is a contraction. At $`t=0`$, $`V(0)`$ fixes $`u,g`$. Its remaining compressed entry is
 ```math
-A(0)=\operatorname{diag}(1,1,\lambda),\qquad
+A(0)=\mathrm{diag}(1,1,\lambda),\qquad
 \lambda=\langle C^\dagger d|M_z|C^\dagger d\rangle.
 ```
-Here $`E_z d=d`$, and $`R_s(0)`$ acts trivially on the marked triple. Since $`C^\dagger d\perp f_z`$, $`\operatorname{Re} \lambda=-(2+\cos\theta)/3`$, so $`|1-\lambda|\ge4/3`$ uniformly.
+Here $`E_z d=d`$, and $`R_s(0)`$ acts trivially on the marked triple. Since $`C^\dagger d\perp f_z`$, $`\mathrm{Re} \lambda=-(2+\cos\theta)/3`$, so $`|1-\lambda|\ge4/3`$ uniformly.
 
-For $`E=\operatorname{span}(s,g)`$, the first order E-compression is
+For $`E=\mathrm{span}(s,g)`$, the first order E-compression is
 ```math
 A(t)_{EE}=I+tL+O(t^2),\qquad
 L=\begin{pmatrix}0&-2 f_b\\2\overline{f_b}&0\end{pmatrix}.
@@ -128,7 +128,7 @@ Condition on the mark position $`(g,j)`$ in the random grouping. Every clean pre
 ```
 of magnitude $`O(\varepsilon/N)`$. The generator expectation on the clean input consequently has norm at most $`2\varepsilon/(N-1)`$ at each slot; its clean suffix is independent of the unmarked assignments. The three correction inverse generators on unmarked local pairs annihilate all clean prefixes from E. Summing unmarked insertions gives $`O(m\varepsilon/N)`$.
 
-There are exactly three marked-address scalar-phase insertions on the full marked triple, one per forward sweep, and three opposite inverse insertions on the local marked pair at the cycle end. At $`t=0`$, on $`g_z`$ the clean trajectory is entirely in the marked triple throughout and ends local, so these six terms cancel exactly. On u the six terms all vanish. The mark generators' first-order action on $`E(t)=\operatorname{span}(s(t),g)`$ therefore has norm $`O(t\varepsilon)`$ at finite t: only $`R_s(t)`$ differs from $`R_s(0)`$ by $`O(t)`$ in the clean cycle, $`s(t)-u`$ has norm $`O(t)`$, and there are six terms with bounded clean prefixes/suffixes. This estimate holds for each conditioned mark position and reference. Combining the first-order and product remainder estimates proves the displayed bounds.
+There are exactly three marked-address scalar-phase insertions on the full marked triple, one per forward sweep, and three opposite inverse insertions on the local marked pair at the cycle end. At $`t=0`$, on $`g_z`$ the clean trajectory is entirely in the marked triple throughout and ends local, so these six terms cancel exactly. On u the six terms all vanish. The mark generators' first-order action on $`E(t)=\mathrm{span}(s(t),g)`$ therefore has norm $`O(t\varepsilon)`$ at finite t: only $`R_s(t)`$ differs from $`R_s(0)`$ by $`O(t)`$ in the clean cycle, $`s(t)-u`$ has norm $`O(t)`$, and there are six terms with bounded clean prefixes/suffixes. This estimate holds for each conditioned mark position and reference. Combining the first-order and product remainder estimates proves the displayed bounds.
 
 By independence of all cycle groupings and references, the average noisy vector after $`j`$ cycles is $`\widetilde A^j s`$. Telescope against the clean average. The clean $`A(t)^k s`$ is within $`O(t)`$ of its E rotation for $`k\le J`$, so for $`j\le J`$,
 ```math
@@ -159,13 +159,13 @@ For the remaining larger sizes use the exact signed sweep of [the sister project
 ```math
 \sum_{s\in S}h(y\oplus s)-h(y)=4h_\varnothing .
 ```
-The anchors $`Y=\{0,4,8,12\}`$ and active offsets $`\{1,2,8,15\}`$ partition the addresses into four groups; offset 4 is dummy. Route each baseline/witness group anchor y through $`y\oplus s`$ in all five forwards (response one only on the mixed active witness), and route every cavity of candidate x through $`x\oplus s`$, response zero always. The inverse query at the corresponding anchor uses response one only on cavity states. The signed nuisance phase is identical on every branch, and the mark action is exactly the inherited grouped walk. One step succeeds with $`|z-1|^2/16\ge1/16`$ and null zero; eighteen trials give probability at least $`1-(15/16)^{18}>2/3`$.
+The anchors $`Y=\{0,4,8,12\}`$ and active offsets $`\{1,2,8,15\}`$ partition the addresses into four groups; offset 4 is dummy. Route each baseline/witness group anchor y through $`y\oplus s`$ in all five forwards (response one only on the mixed active witness), and route every cavity of candidate x through $`x\oplus s`$, response zero always. The inverse query at the corresponding anchor uses response one only on cavity states. The signed nuisance phase is identical on every branch, and the mark action is exactly the inherited grouped walk. One step succeeds with $`|z-1|^2/16\ge1/16`$ and null zero; eighteen trials give probability at least $`1-(15/16)^{18}\gt 2/3`$.
 
 For arbitrary n and $`m=2^k`$ with $`\lceil\log_2(n+1)\rceil\le k\le n`$, take a binary linear strength-two orthogonal array L of size $`m`$ with n distinct nonzero spanning columns of length k. Every nonconstant degree-one or degree-two Walsh character sums to zero on L. With complementary-subspace coset anchors, use all L offsets as active slots, a duplicate zero as a dummy, and one inverse at the anchor, with the same routing convention as above. Every branch then gets the common factor $`e^{imh_\varnothing}`$. The exact grouped walk costs $`m+1`$ forwards and one inverse per step, and $`O(\sqrt{N/m})`$ steps. This realizes
 ```math
 F=O(\sqrt{Nm}),\qquad K=O(\sqrt{N/m})
 ```
-for the remaining powers of two. A fixed translation sweep of $`q>1`$ forwards and one inverse satisfying the signed moments has forward Gram $`(q-1)I+J`$ (J all-ones), hence rank $`n+1`$ and $`q\ge n+1`$. This is an obstruction only to that exact translation template, not to the randomized search construction. The sister's arbitrary-input cleaning lower bound likewise does not constrain this search in the same way.
+for the remaining powers of two. A fixed translation sweep of $`q\gt 1`$ forwards and one inverse satisfying the signed moments has forward Gram $`(q-1)I+J`$ (J all-ones), hence rank $`n+1`$ and $`q\ge n+1`$. This is an obstruction only to that exact translation template, not to the randomized search construction. The sister's arbitrary-input cleaning lower bound likewise does not constrain this search in the same way.
 
 For cap pairs with more forwards, choose the largest power-of-two group count whose square root times a sufficiently large fixed constant fits the inverse cap, capped by $`N`$. A bounded inverse cap is covered by the forward-only $`O(N)`$ scan; bounded group counts are covered by the same scan with a universal constant overhead. Otherwise the costs fit $`O(N/(K+1))`$ forwards and $`K`$ inverses, or the balanced construction when the group count is $`N`$. Rounding and fixed repetitions are absorbed into a universal sufficiency constant. Exchange directions for the opposite half since $`-h`$ and $`z^{-1}`$ satisfy the promises. Restriction to $`h=0`$ gives $`(F+1)(K+1)\ge N/216`$. Thus the full ideal hard-cap frontier is
 ```math
