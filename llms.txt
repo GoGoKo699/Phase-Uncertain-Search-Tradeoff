@@ -1,0 +1,15 @@
+# Phase-Uncertain Search Tradeoff
+
+> Matched separately charged forward/inverse query bounds for fixed unknown phase and a single unknown marked basis address. The optimal bounded-error budget frontier has (F+1)(K+1) of order d, up to universal constants.
+
+## Scientific routes
+- [README](README.md): result, context, and scope
+- [Model and theorem](science/model.md)
+- [Upper bound](science/cavity_walk.md)
+- [Lower bound](science/lower_bound.md)
+- [Ordinary-call reduction](science/resources.md)
+- [Related work](references/RELATED_WORK.md)
+- [Verification](verification/README.md)
+- [Learning](learning/README.md)
+
+The core theorem uses supplied controlled discrete oracle calls with hard per-history caps, a single marked basis address, and a query-consistent phase separated from zero. It does not establish an arbitrary-spectrum, multiple-mark, or end-to-end advantage. Ordinary access and inherited exterior reduction are separately scoped.

@@ -35,6 +35,7 @@ The upper bound is a grouped resonant cavity walk: one inverse query per step st
 - [Model, theorem and scope](science/model.md)
 - [Constructive grouped cavity walk](science/cavity_walk.md)
 - [Directional lower bound](science/lower_bound.md)
+- [Ordinary-call reduction and resource extension](science/resources.md)
 - [Related work and boundaries](references/RELATED_WORK.md)
 - [Reproducible verification](verification/README.md)
 - [Learning route](learning/README.md)
