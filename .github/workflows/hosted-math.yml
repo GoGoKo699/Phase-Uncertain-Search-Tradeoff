@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CAPTURE_REVISION: 'd90cd48514ca43e2c394b65b809247f5586d7f8c'
+      CAPTURE_REVISION: '3914847cd42b63a2ac5082fe3bb610c3421f0ad5'
       CAPTURE_MODE: 'full'
       CAPTURE_PAGE: 'README.md'
     steps:

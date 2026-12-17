@@ -38,17 +38,22 @@ In conventional binary search the phase flip is known and its inverse equals its
 
 Standard search amplifies a small marked overlap into a large observed probability. The new difficulty is to obtain the right resonance without knowing the marked phase and without spending an inverse for every forward call.
 
-1. **Local interference.** Apply a Hadamard, one controlled phase query, and an inverse Hadamard on baseline/witness pairs. In the marked block this gives
-   ```math
-   A_z=\begin{pmatrix}
-   (1+z)/2 & (z-1)/2 \\
-   (z-1)/2 & (1+z)/2
-   \end{pmatrix}.
-   ```
-   This is a coherent counterpart of the Hadamard test from §16.1.
-2. **Group arithmetic.** Query one slot across all groups at a time, sharing a physical port. A forward sweep costs one forward call per slot; the inverse port acts only on cavity-tagged addresses and costs one inverse call for the entire sweep.
-3. **New resonance lemma.** The fixed cavity beam splitter and the inverse-tagged phase give the marked three-state unitary an eigenvalue exactly $`1`$ regardless of $`z`$. Eliminating a cavity coordinate in the eigenvector equation yields a rational function of $`z`$; there is no rational oracle being synthesized.
-4. **New uniform perturbation argument.** Isolate that mode spectrally and couple it to the uniform unmarked baseline via reflection. For $`G`$ groups the coupling is of order $`1/\sqrt G`$. The phase gap bounds its coefficient away from zero, making a random number of order $`\sqrt G`$ steps suffice at all promised phases.
+**Local interference.** Apply a Hadamard, one controlled phase query, and an inverse Hadamard on baseline/witness pairs. In the marked block this gives
+
+```math
+A_z=\begin{pmatrix}
+(1+z)/2 & (z-1)/2 \\
+(z-1)/2 & (1+z)/2
+\end{pmatrix}.
+```
+
+This is a coherent counterpart of the Hadamard test from §16.1.
+
+**Group arithmetic.** Query one slot across all groups at a time, sharing a physical port. A forward sweep costs one forward call per slot; the inverse port acts only on cavity-tagged addresses and costs one inverse call for the entire sweep.
+
+**New resonance lemma.** The fixed cavity beam splitter and the inverse-tagged phase give the marked three-state unitary an eigenvalue exactly $`1`$ regardless of $`z`$. Eliminating a cavity coordinate in the eigenvector equation yields a rational function of $`z`$; there is no rational oracle being synthesized.
+
+**New uniform perturbation argument.** Isolate that mode spectrally and couple it to the uniform unmarked baseline via reflection. For $`G`$ groups the coupling is of order $`1/\sqrt G`$. The phase gap bounds its coefficient away from zero, making a random number of order $`\sqrt G`$ steps suffice at all promised phases.
 
 The exact statements and derivation are in [cavity walk](../science/cavity_walk.md). The [resource account](../science/cavity_walk.md#5-ordinary-calls-and-circuit-resources) explains why group arithmetic, beam splitting and reflection do not hide additional oracle calls. This differs from phase estimation in §4.3: there is no supplied marked eigenvector and no oracle power charged as a single unit.
 
