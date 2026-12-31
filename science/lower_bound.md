@@ -106,3 +106,7 @@ For a narrower nonzero symmetric interval $`[\pi-\Delta,\pi+\Delta]`$, the same 
 This is one fixed coherent noiseless oracle; no phase refresh, dephasing or stochastic error history enters the model. The Fourier counter records net marked encounters. An all-forward segment cannot send a positive encounter count back to zero, whereas an inverse slot permits amplitudes from distinct segments to interfere. The asymmetry is one of supplied query directions, not quantum noise.
 
 [Model](model.md) · [Construction](cavity_walk.md) · [Related work](../references/RELATED_WORK.md)
+
+## When the marked phase changes between calls
+
+With an oblivious phase error bounded by w around π on each query, forward-only search costs order √d + dw calls while access to both directions reduces the cost to order √d + dw². See the [derivation and assumptions](drifting-phases.md).

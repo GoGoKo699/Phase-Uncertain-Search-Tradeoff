@@ -67,3 +67,21 @@ Run the two additional scripts above for the [signed-sweep and randomized-regrou
 Observed results: maximum signed physical-versus-ideal matrix error 2.71e-15; minimum one-step success 0.0625; eighteen-trial lower bound 0.687044221282604. For the smallest tested group coupling 0.00012207, the clean rotation error was 0.00017157 and the normalized residual derivative bound was 3.5198. The 24 and 1344 invertible affine maps in two and three bits respectively gave uniform ordered-distinct image pairs. Modular calibration propagation passed on 2–8 bits.
 
 These finite supporting tests do not prove a continuum of phases, an asymptotic bound or a hardware implementation. The analytical proof controls the independent-cycle mean-vector error and hard caps.
+
+## Drifting phases
+
+[Proof](../science/drifting-phases.md) · [Script](check_drifting_phases.py)
+
+Compares complex amplitudes for the two possible directions with the exact averaged channel, and verifies that one direction does not produce the same density matrix.
+
+Run with Python 3.11 or later with NumPy at the repository root, keeping assertions enabled.
+
+```bash
+python3 verification/check_drifting_phases.py
+```
+
+Expected output follows.
+
+```text
+Signed oracle mixture agrees at three nonzero widths
+```

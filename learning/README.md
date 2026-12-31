@@ -12,3 +12,9 @@ The project asks how much a scarce ability to reverse an oracle improves unstruc
 The educational source supplies standard query complexity, interference and quantum walk foundations. The project's exact marked-block resonance and mixed-direction Fourier-counter bound are derived in the scientific account. The tutorial introduces their mechanisms; the full proofs carry the uniformity, resource and promise qualifications.
 
 The [sister project](https://github.com/GoGoKo699/Forward-Only-Oracle-Phase-Cleaning) supplies Walsh-moment cleaning; here the marked resonance is transported across random groupings, making approximate charged phase learning sufficient for search.
+
+## When the marked phase changes between calls
+
+Why must the sign of each phase error be fixed before the algorithm draws a fresh direction coin?
+
+[Starting result](../science/lower_bound.md) · [Solution](../science/drifting-phases.md) · [Finite example](../verification/check_drifting_phases.py)
