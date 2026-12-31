@@ -65,6 +65,12 @@ The construction coarsely learns the fixed nuisance through charged ordinary que
 - [Reproducible verification](verification/README.md)
 - [Learning route](learning/README.md)
 
+## When the marked phase changes between calls
+
+With an oblivious phase error bounded by w around π on each query, forward-only search costs order √d + dw calls while access to both directions reduces the cost to order √d + dw².
+
+[Proof and scope](science/drifting-phases.md) · [Reproduce the calculation](verification/README.md#drifting-phases)
+
 ## Purpose
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

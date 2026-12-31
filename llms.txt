@@ -15,3 +15,8 @@
 - [Sister: Forward-Only-Oracle-Phase-Cleaning](https://github.com/GoGoKo699/Forward-Only-Oracle-Phase-Cleaning): Walsh-moment channel cleaning and signed-search sweeps; a clean-channel bound is not an unrestricted search bound
 
 The clean theorem uses supplied controlled discrete calls and separately scoped ordinary access; the nuisance extension uses ordinary calls with a response bit, fixed unknown Walsh degree at most two and charged learning. Every physical call, including a dummy, is counted under hard per-history caps. Neither result establishes arbitrary-spectrum or multiple-mark search, discounted coherent direction switching, or an end-to-end hardware advantage. The bare diagonal label-recovery qualification in dimension two and the exterior certification scope are unchanged.
+
+## When the marked phase changes between calls
+
+- [Argument and assumptions](science/drifting-phases.md) — With an oblivious phase error bounded by w around π on each query, forward-only search costs order √d + dw calls while access to both directions reduces the cost to order √d + dw².
+- [Finite example](verification/check_drifting_phases.py) — Compares complex amplitudes for the two possible directions with the exact averaged channel, and verifies that one direction does not produce the same density matrix.
